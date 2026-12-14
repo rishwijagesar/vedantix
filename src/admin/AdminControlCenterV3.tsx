@@ -1,6 +1,7 @@
 import AdminLayout from "./AdminLayout";
 import WebsitesModule from "./WebsitesModule";
 import CustomerAccessModule from "./CustomerAccessModule";
+import ClientLeadsAdminModule from "./ClientLeadsAdminModule";
 import { operationSection, type OperationSection } from "./admin-navigation";
 import { useSearchParams } from "@/lib/router-compat";
 import ClientCasesModule from "./ClientCasesModule";
@@ -149,6 +150,7 @@ export default function AdminControlCenterV3() {
     domains: ["Domeinen", "DNS, e-mailprovider, status en technische gezondheid."],
     websites: ["Websites", "Websites beheren, snelheid meten en Google Analytics bekijken."],
     "customer-access": ["Klanttoegang", "Klantaccounts en toegang tot afzonderlijke websites beheren."],
+    "client-leads": ["Klantleads & portaal", "Leads van klanten, het klantenportaal en intake-sleutels voor formulieren."],
     health: ["E-mail & DNS", "Beheer mailboxen en controleer de mailinstellingen van je domeinen."],
     monitoring: ["Monitoring", "Autonome domein-, e-mail- en websitecontrole met alerts en notification delivery."],
     staff: ["Team & toegang", "Toegang, rollen en uitnodigingen voor het Control Center."],
@@ -177,6 +179,7 @@ export default function AdminControlCenterV3() {
             {section === "monitoring" ? <MonitoringModule /> : null}
             {section === "staff" ? <StaffModule /> : null}
             {section === "customer-access" ? <CustomerAccessModule /> : null}
+            {section === "client-leads" ? <ClientLeadsAdminModule /> : null}
           </main>
     </AdminLayout>
   );

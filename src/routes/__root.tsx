@@ -185,7 +185,12 @@ function RootComponent() {
   const pathname = useRouterState({
     select: (state) => state.location.pathname,
   });
-  const isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
+  // Het klantenportaal is een beveiligde app: geen publieke chrome, tracking of chatwidget.
+  const isAdmin =
+    pathname === "/admin" ||
+    pathname.startsWith("/admin/") ||
+    pathname === "/portaal" ||
+    pathname.startsWith("/portaal/");
   const showChat = !isAdmin && !/^\/(bedrijfsscan|preview|contract|factuur|betaling|offerte)(\/|$)/.test(pathname);
   useEffect(() => {
     if (!isAdmin) captureLeadAttribution();

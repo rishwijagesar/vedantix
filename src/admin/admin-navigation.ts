@@ -1,4 +1,4 @@
-export const operationSections = ["dashboard", "client-cases", "customers", "domains", "websites", "customer-access", "health", "monitoring", "staff"] as const;
+export const operationSections = ["dashboard", "client-cases", "customers", "domains", "websites", "customer-access", "client-leads", "health", "monitoring", "staff"] as const;
 export const billingSections = ["overview", "quotes", "quote-links", "contracts", "invoices", "payments", "online-payments", "administration", "customer-margin", "accounting", "email", "production", "subscriptions", "catalog", "customers", "company"] as const;
 export type OperationSection = typeof operationSections[number];
 export type BillingSection = typeof billingSections[number];
@@ -20,6 +20,7 @@ export const adminNavigation: AdminNavGroup[] = [
   { id: "sales", label: "Klanten & verkoop", items: [
     operation("customers", "Klanten", "users", "klantregister contactpersonen"),
     { id: "leads", label: "Leads & opvolging", href: "/admin/leads", icon: "target", keywords: "sales pipeline aanvragen" },
+    operation("client-leads", "Klantleads & portaal", "target", "klantenportaal leads klanten intake sleutel formulier meta whatsapp"),
     billing("quotes", "Offertes", "file", "prijsopgave voorstellen"),
     billing("quote-links", "Offertelinks", "link", "offerte accepteren delen"),
     billing("contracts", "Contracten", "signature", "overeenkomst ondertekenen downloaden voorwaarden"),

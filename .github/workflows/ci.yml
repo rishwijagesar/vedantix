@@ -218,3 +218,17 @@ jobs:
         run: npm test
       - name: Nature gateway origin and authorization regression tests
         run: node --experimental-strip-types --test tests/site-admin-naturehealing-cors.test.mjs
+
+  client-leads:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install isolated client lead test dependencies
+        working-directory: tests/client-leads
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Client lead migration, RLS and intake handler tests
+        working-directory: tests/client-leads
+        run: npm test

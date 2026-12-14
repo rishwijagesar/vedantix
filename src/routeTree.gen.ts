@@ -15,11 +15,11 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AiMarketingRouteImport } from './routes/ai-marketing'
 import { Route as AiOplossingenRouteImport } from './routes/ai-oplossingen'
 import { Route as AiVindbaarheidRouteImport } from './routes/ai-vindbaarheid'
+import { Route as BedrijfsscanRouteImport } from './routes/bedrijfsscan'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DataDeletionRouteImport } from './routes/data-deletion'
 import { Route as DienstenRouteImport } from './routes/diensten'
 import { Route as FaqRouteImport } from './routes/faq'
-import { Route as BedrijfsscanRouteImport } from './routes/bedrijfsscan'
 import { Route as GroeimodelRouteImport } from './routes/groeimodel'
 import { Route as KoppelingenAutomatiseringRouteImport } from './routes/koppelingen-automatisering'
 import { Route as MobieleAppsRouteImport } from './routes/mobiele-apps'
@@ -28,6 +28,7 @@ import { Route as OnlineGroeiAuditRouteImport } from './routes/online-groei-audi
 import { Route as OnlineMarketingRouteImport } from './routes/online-marketing'
 import { Route as OverOnsRouteImport } from './routes/over-ons'
 import { Route as PlanningRouteImport } from './routes/planning'
+import { Route as PortaalRouteImport } from './routes/portaal'
 import { Route as PrijzenRouteImport } from './routes/prijzen'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProcesRouteImport } from './routes/proces'
@@ -48,9 +49,6 @@ import { Route as WebsiteSalonRouteImport } from './routes/website-salon'
 import { Route as WebsiteSchoonmaakbedrijfRouteImport } from './routes/website-schoonmaakbedrijf'
 import { Route as WebsiteZzpRouteImport } from './routes/website-zzp'
 import { Route as AdminBillingRouteImport } from './routes/admin_.billing'
-import { Route as PrijzenWebsitesRouteImport } from './routes/prijzen_.websites'
-import { Route as PrijzenSoftwareOpMaatRouteImport } from './routes/prijzen_.software-op-maat'
-import { Route as PrijzenBeheerOnderhoudRouteImport } from './routes/prijzen_.beheer-onderhoud'
 import { Route as AdminGrowthRouteImport } from './routes/admin_.growth'
 import { Route as AdminLeadsRouteImport } from './routes/admin_.leads'
 import { Route as AdminMonitoringRouteImport } from './routes/admin_.monitoring'
@@ -61,6 +59,9 @@ import { Route as ContractTokenRouteImport } from './routes/contract/$token'
 import { Route as FactuurTokenRouteImport } from './routes/factuur/$token'
 import { Route as OfferteTokenRouteImport } from './routes/offerte/$token'
 import { Route as PreviewTokenRouteImport } from './routes/preview/$token'
+import { Route as PrijzenBeheerOnderhoudRouteImport } from './routes/prijzen_.beheer-onderhoud'
+import { Route as PrijzenSoftwareOpMaatRouteImport } from './routes/prijzen_.software-op-maat'
+import { Route as PrijzenWebsitesRouteImport } from './routes/prijzen_.websites'
 import { Route as BetalingResultaatTokenRouteImport } from './routes/betaling/resultaat/$token'
 import { Route as WebsiteBrancheIndexRouteImport } from './routes/website/$branche/index'
 import { Route as WebsiteBrancheStadRouteImport } from './routes/website/$branche/$stad'
@@ -95,6 +96,11 @@ const AiVindbaarheidRoute = AiVindbaarheidRouteImport.update({
   path: '/ai-vindbaarheid',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BedrijfsscanRoute = BedrijfsscanRouteImport.update({
+  id: '/bedrijfsscan',
+  path: '/bedrijfsscan',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -113,11 +119,6 @@ const DienstenRoute = DienstenRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BedrijfsscanRoute = BedrijfsscanRouteImport.update({
-  id: '/bedrijfsscan',
-  path: '/bedrijfsscan',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GroeimodelRoute = GroeimodelRouteImport.update({
@@ -159,6 +160,11 @@ const OverOnsRoute = OverOnsRouteImport.update({
 const PlanningRoute = PlanningRouteImport.update({
   id: '/planning',
   path: '/planning',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortaalRoute = PortaalRouteImport.update({
+  id: '/portaal',
+  path: '/portaal',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrijzenRoute = PrijzenRouteImport.update({
@@ -262,21 +268,6 @@ const AdminBillingRoute = AdminBillingRouteImport.update({
   path: '/admin/billing',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PrijzenWebsitesRoute = PrijzenWebsitesRouteImport.update({
-  id: '/prijzen_/websites',
-  path: '/prijzen/websites',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrijzenSoftwareOpMaatRoute = PrijzenSoftwareOpMaatRouteImport.update({
-  id: '/prijzen_/software-op-maat',
-  path: '/prijzen/software-op-maat',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrijzenBeheerOnderhoudRoute = PrijzenBeheerOnderhoudRouteImport.update({
-  id: '/prijzen_/beheer-onderhoud',
-  path: '/prijzen/beheer-onderhoud',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AdminGrowthRoute = AdminGrowthRouteImport.update({
   id: '/admin_/growth',
   path: '/admin/growth',
@@ -327,6 +318,21 @@ const PreviewTokenRoute = PreviewTokenRouteImport.update({
   path: '/preview/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrijzenBeheerOnderhoudRoute = PrijzenBeheerOnderhoudRouteImport.update({
+  id: '/prijzen_/beheer-onderhoud',
+  path: '/prijzen/beheer-onderhoud',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrijzenSoftwareOpMaatRoute = PrijzenSoftwareOpMaatRouteImport.update({
+  id: '/prijzen_/software-op-maat',
+  path: '/prijzen/software-op-maat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrijzenWebsitesRoute = PrijzenWebsitesRouteImport.update({
+  id: '/prijzen_/websites',
+  path: '/prijzen/websites',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BetalingResultaatTokenRoute = BetalingResultaatTokenRouteImport.update({
   id: '/betaling/resultaat/$token',
   path: '/betaling/resultaat/$token',
@@ -350,11 +356,11 @@ export interface FileRoutesByFullPath {
   '/ai-marketing': typeof AiMarketingRoute
   '/ai-oplossingen': typeof AiOplossingenRoute
   '/ai-vindbaarheid': typeof AiVindbaarheidRoute
+  '/bedrijfsscan': typeof BedrijfsscanRoute
   '/contact': typeof ContactRoute
   '/data-deletion': typeof DataDeletionRoute
   '/diensten': typeof DienstenRoute
   '/faq': typeof FaqRoute
-  '/bedrijfsscan': typeof BedrijfsscanRoute
   '/groeimodel': typeof GroeimodelRoute
   '/koppelingen-automatisering': typeof KoppelingenAutomatiseringRoute
   '/mobiele-apps': typeof MobieleAppsRoute
@@ -363,6 +369,7 @@ export interface FileRoutesByFullPath {
   '/online-marketing': typeof OnlineMarketingRoute
   '/over-ons': typeof OverOnsRoute
   '/planning': typeof PlanningRoute
+  '/portaal': typeof PortaalRoute
   '/prijzen': typeof PrijzenRoute
   '/privacy': typeof PrivacyRoute
   '/proces': typeof ProcesRoute
@@ -383,9 +390,6 @@ export interface FileRoutesByFullPath {
   '/website-schoonmaakbedrijf': typeof WebsiteSchoonmaakbedrijfRoute
   '/website-zzp': typeof WebsiteZzpRoute
   '/admin/billing': typeof AdminBillingRoute
-  '/prijzen/websites': typeof PrijzenWebsitesRoute
-  '/prijzen/software-op-maat': typeof PrijzenSoftwareOpMaatRoute
-  '/prijzen/beheer-onderhoud': typeof PrijzenBeheerOnderhoudRoute
   '/admin/growth': typeof AdminGrowthRoute
   '/admin/leads': typeof AdminLeadsRoute
   '/admin/monitoring': typeof AdminMonitoringRoute
@@ -395,6 +399,9 @@ export interface FileRoutesByFullPath {
   '/factuur/$token': typeof FactuurTokenRoute
   '/offerte/$token': typeof OfferteTokenRoute
   '/preview/$token': typeof PreviewTokenRoute
+  '/prijzen/beheer-onderhoud': typeof PrijzenBeheerOnderhoudRoute
+  '/prijzen/software-op-maat': typeof PrijzenSoftwareOpMaatRoute
+  '/prijzen/websites': typeof PrijzenWebsitesRoute
   '/blog/': typeof BlogIndexRoute
   '/betaling/resultaat/$token': typeof BetalingResultaatTokenRoute
   '/website/$branche/$stad': typeof WebsiteBrancheStadRoute
@@ -407,11 +414,11 @@ export interface FileRoutesByTo {
   '/ai-marketing': typeof AiMarketingRoute
   '/ai-oplossingen': typeof AiOplossingenRoute
   '/ai-vindbaarheid': typeof AiVindbaarheidRoute
+  '/bedrijfsscan': typeof BedrijfsscanRoute
   '/contact': typeof ContactRoute
   '/data-deletion': typeof DataDeletionRoute
   '/diensten': typeof DienstenRoute
   '/faq': typeof FaqRoute
-  '/bedrijfsscan': typeof BedrijfsscanRoute
   '/groeimodel': typeof GroeimodelRoute
   '/koppelingen-automatisering': typeof KoppelingenAutomatiseringRoute
   '/mobiele-apps': typeof MobieleAppsRoute
@@ -420,6 +427,7 @@ export interface FileRoutesByTo {
   '/online-marketing': typeof OnlineMarketingRoute
   '/over-ons': typeof OverOnsRoute
   '/planning': typeof PlanningRoute
+  '/portaal': typeof PortaalRoute
   '/prijzen': typeof PrijzenRoute
   '/privacy': typeof PrivacyRoute
   '/proces': typeof ProcesRoute
@@ -440,9 +448,6 @@ export interface FileRoutesByTo {
   '/website-schoonmaakbedrijf': typeof WebsiteSchoonmaakbedrijfRoute
   '/website-zzp': typeof WebsiteZzpRoute
   '/admin/billing': typeof AdminBillingRoute
-  '/prijzen/websites': typeof PrijzenWebsitesRoute
-  '/prijzen/software-op-maat': typeof PrijzenSoftwareOpMaatRoute
-  '/prijzen/beheer-onderhoud': typeof PrijzenBeheerOnderhoudRoute
   '/admin/growth': typeof AdminGrowthRoute
   '/admin/leads': typeof AdminLeadsRoute
   '/admin/monitoring': typeof AdminMonitoringRoute
@@ -452,6 +457,9 @@ export interface FileRoutesByTo {
   '/factuur/$token': typeof FactuurTokenRoute
   '/offerte/$token': typeof OfferteTokenRoute
   '/preview/$token': typeof PreviewTokenRoute
+  '/prijzen/beheer-onderhoud': typeof PrijzenBeheerOnderhoudRoute
+  '/prijzen/software-op-maat': typeof PrijzenSoftwareOpMaatRoute
+  '/prijzen/websites': typeof PrijzenWebsitesRoute
   '/blog': typeof BlogIndexRoute
   '/betaling/resultaat/$token': typeof BetalingResultaatTokenRoute
   '/website/$branche/$stad': typeof WebsiteBrancheStadRoute
@@ -465,11 +473,11 @@ export interface FileRoutesById {
   '/ai-marketing': typeof AiMarketingRoute
   '/ai-oplossingen': typeof AiOplossingenRoute
   '/ai-vindbaarheid': typeof AiVindbaarheidRoute
+  '/bedrijfsscan': typeof BedrijfsscanRoute
   '/contact': typeof ContactRoute
   '/data-deletion': typeof DataDeletionRoute
   '/diensten': typeof DienstenRoute
   '/faq': typeof FaqRoute
-  '/bedrijfsscan': typeof BedrijfsscanRoute
   '/groeimodel': typeof GroeimodelRoute
   '/koppelingen-automatisering': typeof KoppelingenAutomatiseringRoute
   '/mobiele-apps': typeof MobieleAppsRoute
@@ -478,6 +486,7 @@ export interface FileRoutesById {
   '/online-marketing': typeof OnlineMarketingRoute
   '/over-ons': typeof OverOnsRoute
   '/planning': typeof PlanningRoute
+  '/portaal': typeof PortaalRoute
   '/prijzen': typeof PrijzenRoute
   '/privacy': typeof PrivacyRoute
   '/proces': typeof ProcesRoute
@@ -498,9 +507,6 @@ export interface FileRoutesById {
   '/website-schoonmaakbedrijf': typeof WebsiteSchoonmaakbedrijfRoute
   '/website-zzp': typeof WebsiteZzpRoute
   '/admin_/billing': typeof AdminBillingRoute
-  '/prijzen_/websites': typeof PrijzenWebsitesRoute
-  '/prijzen_/software-op-maat': typeof PrijzenSoftwareOpMaatRoute
-  '/prijzen_/beheer-onderhoud': typeof PrijzenBeheerOnderhoudRoute
   '/admin_/growth': typeof AdminGrowthRoute
   '/admin_/leads': typeof AdminLeadsRoute
   '/admin_/monitoring': typeof AdminMonitoringRoute
@@ -510,6 +516,9 @@ export interface FileRoutesById {
   '/factuur/$token': typeof FactuurTokenRoute
   '/offerte/$token': typeof OfferteTokenRoute
   '/preview/$token': typeof PreviewTokenRoute
+  '/prijzen_/beheer-onderhoud': typeof PrijzenBeheerOnderhoudRoute
+  '/prijzen_/software-op-maat': typeof PrijzenSoftwareOpMaatRoute
+  '/prijzen_/websites': typeof PrijzenWebsitesRoute
   '/blog/': typeof BlogIndexRoute
   '/betaling/resultaat/$token': typeof BetalingResultaatTokenRoute
   '/website/$branche/$stad': typeof WebsiteBrancheStadRoute
@@ -524,11 +533,11 @@ export interface FileRouteTypes {
     | '/ai-marketing'
     | '/ai-oplossingen'
     | '/ai-vindbaarheid'
+    | '/bedrijfsscan'
     | '/contact'
     | '/data-deletion'
     | '/diensten'
     | '/faq'
-    | '/bedrijfsscan'
     | '/groeimodel'
     | '/koppelingen-automatisering'
     | '/mobiele-apps'
@@ -537,6 +546,7 @@ export interface FileRouteTypes {
     | '/online-marketing'
     | '/over-ons'
     | '/planning'
+    | '/portaal'
     | '/prijzen'
     | '/privacy'
     | '/proces'
@@ -557,9 +567,6 @@ export interface FileRouteTypes {
     | '/website-schoonmaakbedrijf'
     | '/website-zzp'
     | '/admin/billing'
-    | '/prijzen/websites'
-    | '/prijzen/software-op-maat'
-    | '/prijzen/beheer-onderhoud'
     | '/admin/growth'
     | '/admin/leads'
     | '/admin/monitoring'
@@ -569,6 +576,9 @@ export interface FileRouteTypes {
     | '/factuur/$token'
     | '/offerte/$token'
     | '/preview/$token'
+    | '/prijzen/beheer-onderhoud'
+    | '/prijzen/software-op-maat'
+    | '/prijzen/websites'
     | '/blog/'
     | '/betaling/resultaat/$token'
     | '/website/$branche/$stad'
@@ -581,11 +591,11 @@ export interface FileRouteTypes {
     | '/ai-marketing'
     | '/ai-oplossingen'
     | '/ai-vindbaarheid'
+    | '/bedrijfsscan'
     | '/contact'
     | '/data-deletion'
     | '/diensten'
     | '/faq'
-    | '/bedrijfsscan'
     | '/groeimodel'
     | '/koppelingen-automatisering'
     | '/mobiele-apps'
@@ -594,6 +604,7 @@ export interface FileRouteTypes {
     | '/online-marketing'
     | '/over-ons'
     | '/planning'
+    | '/portaal'
     | '/prijzen'
     | '/privacy'
     | '/proces'
@@ -614,9 +625,6 @@ export interface FileRouteTypes {
     | '/website-schoonmaakbedrijf'
     | '/website-zzp'
     | '/admin/billing'
-    | '/prijzen/websites'
-    | '/prijzen/software-op-maat'
-    | '/prijzen/beheer-onderhoud'
     | '/admin/growth'
     | '/admin/leads'
     | '/admin/monitoring'
@@ -626,6 +634,9 @@ export interface FileRouteTypes {
     | '/factuur/$token'
     | '/offerte/$token'
     | '/preview/$token'
+    | '/prijzen/beheer-onderhoud'
+    | '/prijzen/software-op-maat'
+    | '/prijzen/websites'
     | '/blog'
     | '/betaling/resultaat/$token'
     | '/website/$branche/$stad'
@@ -638,11 +649,11 @@ export interface FileRouteTypes {
     | '/ai-marketing'
     | '/ai-oplossingen'
     | '/ai-vindbaarheid'
+    | '/bedrijfsscan'
     | '/contact'
     | '/data-deletion'
     | '/diensten'
     | '/faq'
-    | '/bedrijfsscan'
     | '/groeimodel'
     | '/koppelingen-automatisering'
     | '/mobiele-apps'
@@ -651,6 +662,7 @@ export interface FileRouteTypes {
     | '/online-marketing'
     | '/over-ons'
     | '/planning'
+    | '/portaal'
     | '/prijzen'
     | '/privacy'
     | '/proces'
@@ -671,9 +683,6 @@ export interface FileRouteTypes {
     | '/website-schoonmaakbedrijf'
     | '/website-zzp'
     | '/admin_/billing'
-    | '/prijzen_/websites'
-    | '/prijzen_/software-op-maat'
-    | '/prijzen_/beheer-onderhoud'
     | '/admin_/growth'
     | '/admin_/leads'
     | '/admin_/monitoring'
@@ -683,6 +692,9 @@ export interface FileRouteTypes {
     | '/factuur/$token'
     | '/offerte/$token'
     | '/preview/$token'
+    | '/prijzen_/beheer-onderhoud'
+    | '/prijzen_/software-op-maat'
+    | '/prijzen_/websites'
     | '/blog/'
     | '/betaling/resultaat/$token'
     | '/website/$branche/$stad'
@@ -696,11 +708,11 @@ export interface RootRouteChildren {
   AiMarketingRoute: typeof AiMarketingRoute
   AiOplossingenRoute: typeof AiOplossingenRoute
   AiVindbaarheidRoute: typeof AiVindbaarheidRoute
+  BedrijfsscanRoute: typeof BedrijfsscanRoute
   ContactRoute: typeof ContactRoute
   DataDeletionRoute: typeof DataDeletionRoute
   DienstenRoute: typeof DienstenRoute
   FaqRoute: typeof FaqRoute
-  BedrijfsscanRoute: typeof BedrijfsscanRoute
   GroeimodelRoute: typeof GroeimodelRoute
   KoppelingenAutomatiseringRoute: typeof KoppelingenAutomatiseringRoute
   MobieleAppsRoute: typeof MobieleAppsRoute
@@ -709,6 +721,7 @@ export interface RootRouteChildren {
   OnlineMarketingRoute: typeof OnlineMarketingRoute
   OverOnsRoute: typeof OverOnsRoute
   PlanningRoute: typeof PlanningRoute
+  PortaalRoute: typeof PortaalRoute
   PrijzenRoute: typeof PrijzenRoute
   PrivacyRoute: typeof PrivacyRoute
   ProcesRoute: typeof ProcesRoute
@@ -729,9 +742,6 @@ export interface RootRouteChildren {
   WebsiteSchoonmaakbedrijfRoute: typeof WebsiteSchoonmaakbedrijfRoute
   WebsiteZzpRoute: typeof WebsiteZzpRoute
   AdminBillingRoute: typeof AdminBillingRoute
-  PrijzenWebsitesRoute: typeof PrijzenWebsitesRoute
-  PrijzenSoftwareOpMaatRoute: typeof PrijzenSoftwareOpMaatRoute
-  PrijzenBeheerOnderhoudRoute: typeof PrijzenBeheerOnderhoudRoute
   AdminGrowthRoute: typeof AdminGrowthRoute
   AdminLeadsRoute: typeof AdminLeadsRoute
   AdminMonitoringRoute: typeof AdminMonitoringRoute
@@ -741,6 +751,9 @@ export interface RootRouteChildren {
   FactuurTokenRoute: typeof FactuurTokenRoute
   OfferteTokenRoute: typeof OfferteTokenRoute
   PreviewTokenRoute: typeof PreviewTokenRoute
+  PrijzenBeheerOnderhoudRoute: typeof PrijzenBeheerOnderhoudRoute
+  PrijzenSoftwareOpMaatRoute: typeof PrijzenSoftwareOpMaatRoute
+  PrijzenWebsitesRoute: typeof PrijzenWebsitesRoute
   BlogIndexRoute: typeof BlogIndexRoute
   BetalingResultaatTokenRoute: typeof BetalingResultaatTokenRoute
   WebsiteBrancheStadRoute: typeof WebsiteBrancheStadRoute
@@ -791,6 +804,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AiVindbaarheidRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bedrijfsscan': {
+      id: '/bedrijfsscan'
+      path: '/bedrijfsscan'
+      fullPath: '/bedrijfsscan'
+      preLoaderRoute: typeof BedrijfsscanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
@@ -817,13 +837,6 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/bedrijfsscan': {
-      id: '/bedrijfsscan'
-      path: '/bedrijfsscan'
-      fullPath: '/bedrijfsscan'
-      preLoaderRoute: typeof BedrijfsscanRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/groeimodel': {
@@ -880,6 +893,13 @@ declare module '@tanstack/react-router' {
       path: '/planning'
       fullPath: '/planning'
       preLoaderRoute: typeof PlanningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portaal': {
+      id: '/portaal'
+      path: '/portaal'
+      fullPath: '/portaal'
+      preLoaderRoute: typeof PortaalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/prijzen': {
@@ -1022,27 +1042,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminBillingRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/prijzen_/websites': {
-      id: '/prijzen_/websites'
-      path: '/prijzen/websites'
-      fullPath: '/prijzen/websites'
-      preLoaderRoute: typeof PrijzenWebsitesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/prijzen_/software-op-maat': {
-      id: '/prijzen_/software-op-maat'
-      path: '/prijzen/software-op-maat'
-      fullPath: '/prijzen/software-op-maat'
-      preLoaderRoute: typeof PrijzenSoftwareOpMaatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/prijzen_/beheer-onderhoud': {
-      id: '/prijzen_/beheer-onderhoud'
-      path: '/prijzen/beheer-onderhoud'
-      fullPath: '/prijzen/beheer-onderhoud'
-      preLoaderRoute: typeof PrijzenBeheerOnderhoudRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/admin_/growth': {
       id: '/admin_/growth'
       path: '/admin/growth'
@@ -1113,6 +1112,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PreviewTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/prijzen_/beheer-onderhoud': {
+      id: '/prijzen_/beheer-onderhoud'
+      path: '/prijzen/beheer-onderhoud'
+      fullPath: '/prijzen/beheer-onderhoud'
+      preLoaderRoute: typeof PrijzenBeheerOnderhoudRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prijzen_/software-op-maat': {
+      id: '/prijzen_/software-op-maat'
+      path: '/prijzen/software-op-maat'
+      fullPath: '/prijzen/software-op-maat'
+      preLoaderRoute: typeof PrijzenSoftwareOpMaatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prijzen_/websites': {
+      id: '/prijzen_/websites'
+      path: '/prijzen/websites'
+      fullPath: '/prijzen/websites'
+      preLoaderRoute: typeof PrijzenWebsitesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/betaling/resultaat/$token': {
       id: '/betaling/resultaat/$token'
       path: '/betaling/resultaat/$token'
@@ -1144,11 +1164,11 @@ const rootRouteChildren: RootRouteChildren = {
   AiMarketingRoute: AiMarketingRoute,
   AiOplossingenRoute: AiOplossingenRoute,
   AiVindbaarheidRoute: AiVindbaarheidRoute,
+  BedrijfsscanRoute: BedrijfsscanRoute,
   ContactRoute: ContactRoute,
   DataDeletionRoute: DataDeletionRoute,
   DienstenRoute: DienstenRoute,
   FaqRoute: FaqRoute,
-  BedrijfsscanRoute: BedrijfsscanRoute,
   GroeimodelRoute: GroeimodelRoute,
   KoppelingenAutomatiseringRoute: KoppelingenAutomatiseringRoute,
   MobieleAppsRoute: MobieleAppsRoute,
@@ -1157,6 +1177,7 @@ const rootRouteChildren: RootRouteChildren = {
   OnlineMarketingRoute: OnlineMarketingRoute,
   OverOnsRoute: OverOnsRoute,
   PlanningRoute: PlanningRoute,
+  PortaalRoute: PortaalRoute,
   PrijzenRoute: PrijzenRoute,
   PrivacyRoute: PrivacyRoute,
   ProcesRoute: ProcesRoute,
@@ -1177,9 +1198,6 @@ const rootRouteChildren: RootRouteChildren = {
   WebsiteSchoonmaakbedrijfRoute: WebsiteSchoonmaakbedrijfRoute,
   WebsiteZzpRoute: WebsiteZzpRoute,
   AdminBillingRoute: AdminBillingRoute,
-  PrijzenWebsitesRoute: PrijzenWebsitesRoute,
-  PrijzenSoftwareOpMaatRoute: PrijzenSoftwareOpMaatRoute,
-  PrijzenBeheerOnderhoudRoute: PrijzenBeheerOnderhoudRoute,
   AdminGrowthRoute: AdminGrowthRoute,
   AdminLeadsRoute: AdminLeadsRoute,
   AdminMonitoringRoute: AdminMonitoringRoute,
@@ -1189,6 +1207,9 @@ const rootRouteChildren: RootRouteChildren = {
   FactuurTokenRoute: FactuurTokenRoute,
   OfferteTokenRoute: OfferteTokenRoute,
   PreviewTokenRoute: PreviewTokenRoute,
+  PrijzenBeheerOnderhoudRoute: PrijzenBeheerOnderhoudRoute,
+  PrijzenSoftwareOpMaatRoute: PrijzenSoftwareOpMaatRoute,
+  PrijzenWebsitesRoute: PrijzenWebsitesRoute,
   BlogIndexRoute: BlogIndexRoute,
   BetalingResultaatTokenRoute: BetalingResultaatTokenRoute,
   WebsiteBrancheStadRoute: WebsiteBrancheStadRoute,

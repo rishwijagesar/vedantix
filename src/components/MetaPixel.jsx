@@ -6,7 +6,7 @@ import {
 } from "../lib/marketing-consent";
 
 const META_PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID || "2100259704034137";
-const EXCLUDED_PREFIXES = ["/admin", "/klantenportaal"];
+const EXCLUDED_PREFIXES = ["/admin", "/klantenportaal", "/portaal"];
 
 export default function MetaPixel() {
   const location = useLocation();

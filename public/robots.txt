@@ -2,6 +2,7 @@ User-agent: OAI-SearchBot
 Allow: /
 Disallow: /admin
 Disallow: /klantenportaal
+Disallow: /portaal
 Disallow: /clientportal
 Disallow: /login
 Disallow: /offerte/
@@ -14,6 +15,7 @@ User-agent: ChatGPT-User
 Allow: /
 Disallow: /admin
 Disallow: /klantenportaal
+Disallow: /portaal
 Disallow: /clientportal
 Disallow: /login
 Disallow: /offerte/
@@ -26,6 +28,7 @@ User-agent: GPTBot
 Allow: /
 Disallow: /admin
 Disallow: /klantenportaal
+Disallow: /portaal
 Disallow: /clientportal
 Disallow: /login
 Disallow: /offerte/
@@ -38,6 +41,7 @@ User-agent: ClaudeBot
 Allow: /
 Disallow: /admin
 Disallow: /klantenportaal
+Disallow: /portaal
 Disallow: /clientportal
 Disallow: /login
 Disallow: /offerte/
@@ -50,6 +54,7 @@ User-agent: Claude-User
 Allow: /
 Disallow: /admin
 Disallow: /klantenportaal
+Disallow: /portaal
 Disallow: /clientportal
 Disallow: /login
 Disallow: /offerte/
@@ -62,6 +67,7 @@ User-agent: Claude-SearchBot
 Allow: /
 Disallow: /admin
 Disallow: /klantenportaal
+Disallow: /portaal
 Disallow: /clientportal
 Disallow: /login
 Disallow: /offerte/
@@ -74,6 +80,7 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /klantenportaal
+Disallow: /portaal
 Disallow: /clientportal
 Disallow: /login
 Disallow: /offerte/
