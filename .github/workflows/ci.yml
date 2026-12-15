@@ -183,6 +183,11 @@ jobs:
           createdb -h localhost -U postgres google_insights_test
           psql -h localhost -U postgres -d google_insights_test -v ON_ERROR_STOP=1 -f scripts/website-insights-db.test.sql
 
+      # Deno tests with --node-modules-dir=auto rewrite node_modules (e.g. a newer
+      # @tanstack/react-query than bun.lock pins). Restore the locked tree first.
+      - name: Restore locked dependencies before build
+        run: rm -rf node_modules && bun install --frozen-lockfile
+
       - name: Production build
         run: bun run build
 
@@ -218,3 +223,17 @@ jobs:
         run: npm test
       - name: Nature gateway origin and authorization regression tests
         run: node --experimental-strip-types --test tests/site-admin-naturehealing-cors.test.mjs
+
+  client-leads:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install isolated client lead test dependencies
+        working-directory: tests/client-leads
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Client lead migration, RLS and intake handler tests
+        working-directory: tests/client-leads
+        run: npm test

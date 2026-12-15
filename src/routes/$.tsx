@@ -34,7 +34,7 @@ const LEGACY_REDIRECTS: Record<string, string> = {
   // Retired Base44/auth/backoffice routes from the legacy SPA must continue
   // to resolve to the public homepage instead of being treated as preview slugs.
   "/login": "/",
-  "/klantenportaal": "/",
+  "/klantenportaal": "/portaal",
   "/clientportal": "/",
   "/crm": "/",
   "/admin": "/",
