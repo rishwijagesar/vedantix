@@ -45,10 +45,10 @@ before(async () => {
         if not exists (select 1 from public.sales_leads where customer_id = c and stage not in ('WON','LOST')) then insert into public.sales_leads(customer_id, source) values (c, 'CONTACT'); end if;
         return new; end $$;
     create trigger contact_after after insert on public.contact_enquiries for each row execute function public.contact_after();
-    insert into public.site_auth_sites values ('naturehealing','Nature Healing','https://naturehealing.nl',true), ('sobrinas','Sobrinas','https://s.test',true);`);
+    insert into public.site_auth_sites values ('naturehealing','Nature Healing','https://naturehealing.nl',true), ('voorbeeldsalon','Voorbeeldsalon','https://s.test',true);`);
   await db.query("insert into auth.users values ($1,'admin@x.test'),($2,'owner@x.test'),($3,'foreign@x.test')", [admin, owner, foreign]);
   await db.query('insert into public.site_auth_platform_admins values ($1,true)', [admin]);
-  await db.query("insert into public.site_auth_memberships values ('naturehealing',$1,true),('sobrinas',$2,true)", [owner, foreign]);
+  await db.query("insert into public.site_auth_memberships values ('naturehealing',$1,true),('voorbeeldsalon',$2,true)", [owner, foreign]);
   await db.exec(await read('20261214160000_client_leads.sql'));
   const meta = await read('20261215040000_meta_whatsapp.sql');
   await db.exec(meta);
