@@ -4,7 +4,7 @@ Vedantix is de publieke website en het interne Control Center voor klanten, webs
 
 ## Source of truth
 
-Deze repository (`rishwijagesar/vedantix-frontend-mirror`) is de huidige source of truth. Wijzigingen gaan via branch → pull request → CI → merge naar `main`.
+Deze repository (`rishwijagesar/vedantix`) is de huidige source of truth. Wijzigingen gaan via branch → pull request → CI → merge naar `main`.
 
 Lovable is historisch gebruikt voor de migratie van de frontend en enkele build-/toolingcomponenten zijn nog compatibel met Lovable. Dat betekent niet dat Lovable de productiehosting is.
 
@@ -62,7 +62,7 @@ De CI gebruikt Bun. Lokaal kan de applicatie met de bestaande package scripts wo
 
 ```sh
 git clone <this-repository-url>
-cd vedantix-frontend-mirror
+cd vedantix
 bun install
 bun run dev
 ```
