@@ -1,2 +1,1 @@
-Publish klantenportaal (/portaal) met leadmodule en alle wijzigingen sinds 21 november.
-CI voor merge #106 groen.
+Testdeploy na hernoemen naar rishwijagesar/vedantix (AWS-rol accepteert de nieuwe naam).
