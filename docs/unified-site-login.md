@@ -17,3 +17,14 @@ Run `npm ci --prefix tests/site-login` and `npm test --prefix tests/site-login`.
 Local project read access was denied by the connected account, so cross-project duplicate-address counts and live local Auth behavior were not inspected. The local compatibility route preserves access if an address exists in both providers.
 
 After deployment, verify the two Edge versions/configuration, service-only grants, and Supabase advisors read-only. Do not test by sending recovery mail or by changing any existing credentials.
+
+## Invited account recovery (27 December 2026)
+
+An existing invited Nature owner with an unconfirmed email previously received a generic success response, but both routing checks silently denied recovery. Apply `20261227152004_invited_site_account_recovery.sql` to permit recovery for an active, previously invited member. Password login still requires email confirmation. The existing recovery token proves mailbox ownership through Supabase Auth before the owner can set a password; this migration does not confirm emails or change credentials itself.
+
+The route still enforces the fixed site, origin, exact identity, live membership and recovery rate limits. Anonymous, deleted and currently banned accounts remain blocked. The follow-up recovery check repeats these conditions before generating a link. Existing function grants are retained, and public clients still cannot call the routing RPCs.
+
+Deploy `site-password-reset` with the updated shared handler/dependencies and its existing `verify_jwt=false` configuration. Backend logs record only `site_password_reset_delivery_accepted` after the central mailer receives SMTP acceptance, or `site_password_reset_delivery_failed` after an error. They contain no addresses, tokens, links, credentials or provider error details. SMTP acceptance does not prove inbox delivery.
+
+Regression coverage reproduces the original invitation deadlock against the previous migration, then checks invited recovery, continued login denial, confirmed-user compatibility, revoked/wrong-site rights, disabled accounts, unchanged throttling, and service-only grants. Network and mail tests use mocks. A real recovery email requires the user's explicit authorization.
+

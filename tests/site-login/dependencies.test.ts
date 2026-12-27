@@ -59,3 +59,15 @@ test('central recovery validates route and identity, keeps token and SMTP creden
   const denied = fixture({ access: false }); await denied.deps.recover('central', email, 'owner'); assert.equal(denied.calls.length, 1); assert.equal(denied.mails.length, 0);
   const mismatch = fixture({ recoveryUser: 'other' }); await assert.rejects(() => mismatch.deps.recover('central', email, 'owner')); assert.equal(mismatch.mails.length, 0);
 });
+
+test('invited user recovery waits for SMTP acceptance and logs no private data', async (t) => {
+  const logged: unknown[][] = [];
+  t.mock.method(console, 'info', (...args: unknown[]) => { logged.push(args); });
+  const f = fixture({ user: { id: 'owner', email, email_confirmed_at: null, invited_at: '2026-01-01', is_anonymous: false } });
+  await f.deps.recover('central', email, 'owner');
+  assert.equal(f.mails.length, 1);
+  assert.equal(f.calls.find(c => c.url.endsWith('/admin/generate_link'))!.body.type, 'recovery');
+  assert.deepEqual(logged, [['site_password_reset_delivery_accepted']]);
+  assert.equal(await f.deps.authorize('central', 'access', email, 'owner'), null);
+});
+

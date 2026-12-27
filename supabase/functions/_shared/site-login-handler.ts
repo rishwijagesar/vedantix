@@ -100,10 +100,11 @@ export function createSitePasswordResetHandler(deps: Dependencies) {
       const route = await deps.prepare(input.email, 'recovery');
       if (!route.limited && !route.denied && (route.provider === 'local' || route.provider === 'central')) {
         // Complete delivery outside the response path; unknown and known emails receive the same public result.
-        deps.background(deps.recover(route.provider, input.email, route.expected_user_id).catch(() => { /* No tokens, addresses or provider errors logged. */ }));
+        deps.background(deps.recover(route.provider, input.email, route.expected_user_id).catch(() => { console.error('site_password_reset_delivery_failed'); }));
       }
     } catch { /* Uniform recovery response, including malformed input and unavailable providers. */ }
     await waitUntilFloor(deps, started);
     return reply(200, GENERIC_RECOVERY, request.headers.get('origin')!);
   };
 }
+
