@@ -86,6 +86,9 @@ export function createSiteLoginDependencies(options: Options): Dependencies {
       if (!smtpUser || !smtpPassword || !from) throw new Error('Delivery unavailable');
       await (options.mail || sendClientMail)({ user: smtpUser, password: smtpPassword, from, to: email,
         link: SITE_ORIGIN + '/admin/accept#' + new URLSearchParams({ token_hash: hash, type: 'recovery' }), siteName: 'Nature Healing', kind: 'recovery' });
+      // Record only SMTP acceptance, never the address, link, token or credentials.
+      console.info('site_password_reset_delivery_accepted');
     },
   };
 }
+

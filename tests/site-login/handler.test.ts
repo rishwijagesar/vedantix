@@ -72,3 +72,14 @@ test('recovery returns identical generic reply for unknown, limited, denied, inv
   }
   const f = fixture(); assert.deepEqual(await (await createSitePasswordResetHandler(f.deps)(request(null))).json(), GENERIC_RECOVERY);
 });
+
+test('delivery failure keeps generic public response and logs no provider secrets', async (t) => {
+  const logged: unknown[][] = [];
+  t.mock.method(console, 'error', (...args: unknown[]) => { logged.push(args); });
+  const f = fixture({ recover: async () => { throw new Error('address@example.test secret-token smtp-secret'); } });
+  const response = await createSitePasswordResetHandler(f.deps)(request({ site_slug: input.site_slug, email: input.email }));
+  assert.deepEqual(await response.json(), GENERIC_RECOVERY);
+  await Promise.all(f.tasks);
+  assert.deepEqual(logged, [['site_password_reset_delivery_failed']]);
+});
+
