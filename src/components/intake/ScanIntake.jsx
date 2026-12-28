@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Check, MessageCircle, X } from "lucide-react";
 import { INTAKE_STEPS, INTAKE_WELCOME, intakeMessage } from "../../data/scan-intake";
 import { submitContactEnquiry } from "../../lib/website-enquiry";
+import { trackLead } from "../../lib/lead-tracking";
 import { CONTACT } from "../../constants/contact";
 import "../../styles/vx-intake.css";
 
@@ -71,6 +72,7 @@ export default function ScanIntake({ sourcePath = "/bedrijfsscan", onClose = nul
         message: intakeMessage(answers, form.note),
         website: form.website,
       }, sourcePath);
+      trackLead("Bedrijfsscan");
       setStatus("done");
     } catch (err) {
       setStatus("error");

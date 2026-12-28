@@ -5,7 +5,8 @@ import {
   readMarketingConsent,
 } from "../lib/marketing-consent";
 
-const META_PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID || "2100259704034137";
+// Dataset "Vedantix website" in Meta Events Manager. This is not the Meta app ID.
+const META_PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID || "1652008742881340";
 const EXCLUDED_PREFIXES = ["/admin", "/klantenportaal", "/portaal"];
 
 export default function MetaPixel() {

@@ -42,7 +42,7 @@ try {
   assert.equal(target, "https://connect.facebook.net/en_US/fbevents.js");
   assert.equal(script.status, 200);
   assert.match(script.headers.get("content-type"), /javascript/);
-  const config = await metaPixelProxy(new Request("https://vedantix.nl/integrations/meta-pixel/signals/config/2100259704034137?domain=vedantix.nl"));
+  const config = await metaPixelProxy(new Request("https://vedantix.nl/integrations/meta-pixel/signals/config/1652008742881340?domain=vedantix.nl"));
   assert.equal(config.headers.get("cache-control"), "private, no-store");
   assert.equal((await metaPixelProxy(new Request("https://vedantix.nl/integrations/meta-pixel/en_US/fbevents.js", { method: "POST" }))).status, 405);
 } finally { globalThis.fetch = originalFetch; }
