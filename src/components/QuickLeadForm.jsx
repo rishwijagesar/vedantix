@@ -1,19 +1,12 @@
 import { useState } from "react";
 import { ArrowRight, CheckCircle2, Clock, MessageCircle } from "lucide-react";
 import { submitContactEnquiry, websiteEnquiryUrl } from "@/lib/website-enquiry";
-import { readMarketingConsent } from "@/lib/marketing-consent";
+import { trackLead } from "@/lib/lead-tracking";
 import { CONTACT } from "@/constants/contact";
 import "@/styles/quick-lead-form.css";
 
 const TOPICS = ["Software op maat", "Website", "AI / automatisering", "Iets anders"];
 const EMPTY = { name: "", email: "", phone: "", message: "" };
-
-/** Reports a lead only after the server confirmed storage, and only with marketing consent. */
-function trackLead(topic) {
-  if (typeof window === "undefined" || readMarketingConsent() !== "granted") return;
-  try { if (typeof window.fbq === "function") window.fbq("track", "Lead", { content_name: topic }); } catch { /* ignore */ }
-  try { if (typeof window.gtag === "function") window.gtag("event", "generate_lead", { lead_topic: topic }); } catch { /* ignore */ }
-}
 
 /**
  * Short above-the-fold enquiry form for visitors from ads, Google or the Instagram bio link.

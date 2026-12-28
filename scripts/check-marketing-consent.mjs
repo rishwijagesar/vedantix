@@ -22,4 +22,27 @@ assert.match(consentUi, />\s*Weigeren\s*</);
 assert.match(consentUi, />\s*Accepteren\s*</);
 assert.match(root, /<CookieConsent \/>/);
 
+// The pixel must use the Meta dataset "Vedantix website", never the Meta app ID.
+assert.match(metaPixel, /"1652008742881340"/);
+assert.doesNotMatch(metaPixel, /2100259704034137/);
+
+// Every lead form reports a lead, and only after the server confirmed storage.
+for (const path of ["src/components/QuickLeadForm.jsx", "src/components/intake/ScanIntake.jsx", "src/pages/Contact.jsx"]) {
+  assert.match(await read(path), /await submitContactEnquiry\([\s\S]*?\);\s*trackLead\(/, `${path} must track after storage`);
+}
+
+// Lead events: silent without consent, one event with only the label after consent.
+const { trackLead } = await import("../src/lib/lead-tracking.js");
+const calls = [];
+let stored = null;
+globalThis.window = { localStorage: { getItem: () => stored }, fbq: (...args) => calls.push(args) };
+trackLead("Bedrijfsscan");
+stored = "denied";
+trackLead("Bedrijfsscan");
+assert.equal(calls.length, 0, "No lead event without marketing consent");
+stored = "granted";
+trackLead("Bedrijfsscan");
+assert.deepEqual(calls, [["track", "Lead", { content_name: "Bedrijfsscan" }]]);
+delete globalThis.window;
+
 console.log("Marketing tracking remains gated behind explicit browser consent.");

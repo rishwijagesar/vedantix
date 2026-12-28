@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "@/lib/router-compat";
 import { submitContactEnquiry, websiteEnquiryUrl } from "@/lib/website-enquiry";
+import { trackLead } from "@/lib/lead-tracking";
 import {
   ArrowRight,
   CheckCircle2,
@@ -662,6 +663,7 @@ export default function Contact() {
     setSubmitting(true);
     try {
       await submitContactEnquiry({ ...form, website: honeypot });
+      trackLead("Contactformulier");
       setForm(initialForm);
       setStatus({
         type: "success",
